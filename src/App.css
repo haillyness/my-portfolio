@@ -1,11 +1,125 @@
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: system-ui, sans-serif; line-height: 1.6; color: #111; background: #fafafa; }
-main { max-width: 860px; margin: 0 auto; padding: 2rem 1rem; }
-section { padding: 3rem 0; border-bottom: 1px solid #e5e5e5; }
-h1 { font-size: 2.2rem; margin-bottom: .5rem; }
-h2 { font-size: 1.4rem; margin-bottom: 1rem; }
-article { margin-bottom: 1.5rem; }
-a { color: #2563eb; text-decoration: none; }
-a:hover { text-decoration: underline; }
-ul { list-style: none; display: flex; gap: .5rem; flex-wrap: wrap; margin: .5rem 0; }
-li { font-size: .85rem; background: #eee; padding: .15rem .5rem; border-radius: 4px; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  color: #111;
+  background: #fafafa;
+}
+
+.portfolio {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+section {
+  padding: 3rem 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+section:last-child {
+  border-bottom: none;
+}
+
+.hero {
+  padding: 4rem 0 3.25rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-size: 1.15rem;
+  color: #444;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1.25rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.project-card {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tag-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  font-size: 0.85rem;
+  background: #efefef;
+  color: #222;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+}
+
+.project-links,
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .portfolio {
+    padding: 1.25rem 1rem 3rem;
+  }
+
+  .hero {
+    padding: 2.75rem 0 2.25rem;
+  }
+
+  section {
+    padding: 2.25rem 0;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}

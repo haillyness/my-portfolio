@@ -1,113 +1,100 @@
-import { useState } from 'react'
 import './App.css'
 
+type Project = {
+  title: string
+  desc: string
+  tech: string[]
+  repo: string
+  demo?: string
+}
+
+const PROJECTS: Project[] = [
+  {
+    title: 'Project Title',
+    desc: 'Short description of the project and the problem it solves.',
+    tech: ['Python', 'Flask', 'React'],
+    repo: '<your-repo-link>',
+    demo: '<your-demo-link>',
+  },
+]
+
+const SKILLS: string[] = [
+  'Python',
+  'JavaScript',
+  'TypeScript',
+  'React',
+  'Flask',
+  'REST APIs',
+  'PyTorch',
+  'TensorFlow',
+  'YOLO',
+  'EasyOCR',
+]
+
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
+    <main className="portfolio">
+      <section id="hero" className="hero">
+        <h1>Hailly Benavidez</h1>
+        <p className="subtitle">AI/ML Engineer &amp; Full Stack Developer</p>
       </section>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+      <section id="projects">
+        <h2>Projects</h2>
+        <div className="project-grid">
+          {PROJECTS.map((project) => (
+            <article key={project.title} className="project-card">
+              <h3>{project.title}</h3>
+              <p>{project.desc}</p>
+              <ul className="tag-list">
+                {project.tech.map((item) => (
+                  <li key={item} className="tag">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="project-links">
+                <a href={project.repo} target="_blank" rel="noreferrer">
+                  Repo
+                </a>
+                {project.demo && (
+                  <a href={project.demo} target="_blank" rel="noreferrer">
+                    Demo
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <section id="skills">
+        <h2>Skills</h2>
+        <ul className="tag-list">
+          {SKILLS.map((skill) => (
+            <li key={skill} className="tag">
+              {skill}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="contact" className="contact">
+        <h2>Contact</h2>
+        <div className="contact-links">
+          <a href="mailto:hailly.inquiries@gmail.com">
+            hailly.inquiries@gmail.com
+          </a>
+          <a
+            href="https://www.linkedin.com/in/hailly-benavidez"
+            target="_blank"
+            rel="noreferrer"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </section>
+    </main>
   )
 }
 
