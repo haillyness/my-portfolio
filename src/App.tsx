@@ -18,11 +18,10 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
-    title: 'Project Title',
-    desc: 'Short description of the project and the problem it solves.',
-    tech: ['Python', 'Flask', 'React'],
-    repo: '<your-repo-link>',
-    demo: '<your-demo-link>',
+    title: 'RECODE: Zero RPG (Codemancer)',
+    desc: '3D mobile RPG that gamifies learning Java and Python through interactive quests, turn-based battles, and coding challenges. My contributions: educational game mechanics, storyline design, cross-platform functionality, and game design.',
+    tech: ['Unity', 'C#'],
+    repo: 'https://github.com/haillyness/Codemancer',
   },
 ]
 
@@ -55,7 +54,7 @@ function App() {
               className="bg-blue-500 text-white hover:bg-blue-400"
               render={
                 <a
-                  href="<your-github-link>"
+                  href="https://github.com/haillyness"
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Hailly Benavidez GitHub profile"
